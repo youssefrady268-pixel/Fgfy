@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❌⭕ لعبة XO أونلاين - Pro Edition</title>
+    <!-- استدعاء خط Tajawal العصري -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0d0f17;
+            --card-bg: rgba(22, 27, 46, 0.85);
+            --primary-neon: #00f2fe;
+            --accent-x: #00f2fe;
+            --accent-o: #ff2a74;
+            --gold: #ffcc00;
+            --text: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1a1f36 0%, #08090f 100%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        /* كارت التصميم الزجاجي (Glassmorphism) */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6),
+                        0 0 20px rgba(0, 242, 254, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--accent-x), var(--accent-o));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(10, 14, 26, 0.7);
+            color: #fff;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.4);
+        }
+
+        /* أزرار تفاعلية بإضاءة نيون */
+        button {
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            border-radius: 12px;
+            border: none;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .btn-create {
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 176, 155, 0.3);
+        }
+
+        .btn-join {
+            background: linear-gradient(135deg, #00f2fe, #4facfe);
+            color: #000;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #f857a6, #ff5858);
+            color: #fff;
+        }
+
+        .btn-leave {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #aaa;
+        }
+
+        .btn-leave:hover {
+            color: #fff;
+            border-color: var(--accent-o);
+        }
+
+        /* رقعة اللعب */
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .cell {
+            background: rgba(10, 14, 26, 0.8);
+            height: 95px;
+            border-radius: 15px;
+            font-size: 45px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .cell:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* ألوان النيون للرموز */
+        .cell.x-mark {
+            color: var(--accent-x);
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.8);
+        }
+
+        .cell.o-mark {
+            color: var(--accent-o);
+            text-shadow: 0 0 15px rgba(ff, 42, 116, 0.8);
+        }
+
+        /* عرض كود الغرفة */
+        .room-badge {
+            background: rgba(255, 204, 0, 0.1);
+            border: 1px dashed var(--gold);
+            color: var(--gold);
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin: 10px 0;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .status-text {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 12px 0;
+            min-height: 24px;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <!-- 1️⃣ شاشة الدخول وإنشاء الغرف -->
+    <div id="lobbyScreen" class="card">
+        <h2>❌⭕ XO Online</h2>
+        
+        <input type="text" id="playerName" placeholder="اسم اللاعب..." maxlength="12">
+
+        <div style="margin: 20px 0;">
+            <button onclick="createRoom()" class="btn-create">➕ إنشاء غرفة جديدة</button>
+            <p style="color: #666; margin: 10px 0; font-size: 14px;">أو</p>
+            <input type="text" id="joinCodeInput" placeholder="ادخل كود الغرفة (5 أرقام)">
+            <button onclick="joinRoom()" class="btn-join">🔑 انضمام للغرفة</button>
+        </div>
+    </div>
+
+    <!-- 2️⃣ شاشة اللعب والـ XO -->
+    <div id="gameScreen" class="card hidden">
+        <p style="color: #aaa; font-size: 13px;">كود الغرفة الخاصة بك:</p>
+        <div id="displayCode" class="room-badge">-----</div>
+
+        <div id="status" class="status-text" style="color: var(--primary-neon);">جاري الاتصال...</div>
+
+        <!-- رقعة الـ XO -->
+        <div class="board">
+            <div class="cell" onclick="makeMove(0)"></div>
+            <div class="cell" onclick="makeMove(1)"></div>
+            <div class="cell" onclick="makeMove(2)"></div>
+            <div class="cell" onclick="makeMove(3)"></div>
+            <div class="cell" onclick="makeMove(4)"></div>
+            <div class="cell" onclick="makeMove(5)"></div>
+            <div class="cell" onclick="makeMove(6)"></div>
+            <div class="cell" onclick="makeMove(7)"></div>
+            <div class="cell" onclick="makeMove(8)"></div>
+        </div>
+
+        <button onclick="resetBoard()" class="btn-reset">إعادة اللعبة 🔄</button>
+        <button onclick="leaveRoom()" class="btn-leave">خروج من الغرفة</button>
+    </div>
+
+    <!-- Firebase Realtime Database SDK -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+      import { getDatabase, ref, set, get, child, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyBaKkzefIDD3bSjGcEvlhSwwfu0H--28JM",
+        authDomain: "endchat-97d8c.firebaseapp.com",
+        databaseURL: "https://endchat-97d8c-default-rtdb.firebaseio.com",
+        projectId: "endchat-97d8c",
+        storageBucket: "endchat-97d8c.firebasestorage.app",
+        messagingSenderId: "967231142662",
+        appId: "1:967231142662:web:62fb6cd81b8b14d133bc87"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+
+      let myName = "";
+      let currentRoomCode = "";
+      let myRole = ""; 
+      let currentTurn = "X";
+      let boardData = ["", "", "", "", "", "", "", "", ""];
+      let playerX = "";
+      let playerO = "";
+
+      // 1. إنشاء غرفة جديدة
+      window.createRoom = function() {
+          myName = document.getElementById('playerName').value.trim();
+          if (!myName) return alert("اكتب اسمك الأول يا بطل!");
+
+          currentRoomCode = Math.floor(10000 + Math.random() * 90000).toString();
+          myRole = "X";
+
+          set(ref(db, 'xo_rooms/' + currentRoomCode), {
+              playerX: myName,
+              playerO: "",
+              turn: "X",
+              board: ["", "", "", "", "", "", "", "", ""]
+          }).then(() => {
+              openGameScreen();
+          });
+      };
+
+      // 2. الانضمام لغرفة
+      window.joinRoom = function() {
+          myName = document.getElementById('playerName').value.trim();
+          const code = document.getElementById('joinCodeInput').value.trim();
+
+          if (!myName || !code) return alert("اكتب اسمك وكود الغرفة!");
+
+          get(child(ref(db), 'xo_rooms/' + code)).then((snapshot) => {
+              if (snapshot.exists()) {
+                  currentRoomCode = code;
+                  myRole = "O";
+
+                  set(ref(db, 'xo_rooms/' + code + '/playerO'), myName).then(() => {
+                      openGameScreen();
+                  });
+              } else {
+                  alert("❌ كود الغرفة غير موجود!");
+              }
+          });
+      };
+
+      function openGameScreen() {
+          document.getElementById('lobbyScreen').classList.add('hidden');
+          document.getElementById('gameScreen').classList.remove('hidden');
+          document.getElementById('displayCode').innerText = currentRoomCode;
+
+          const roomRef = ref(db, 'xo_rooms/' + currentRoomCode);
+          onValue(roomRef, (snapshot) => {
+              const data = snapshot.val();
+              if (data) {
+                  playerX = data.playerX || "في الانتظار...";
+                  playerO = data.playerO || "في الانتظار...";
+                  currentTurn = data.turn;
+                  boardData = data.board || ["", "", "", "", "", "", "", "", ""];
+
+                  updateUI();
+              }
+          });
+      }
+
+      window.makeMove = function(index) {
+          if (boardData[index] !== "" || currentTurn !== myRole || playerO === "في الانتظار...") return;
+
+          boardData[index] = myRole;
+          const nextTurn = myRole === "X" ? "O" : "X";
+
+          set(ref(db, 'xo_rooms/' + currentRoomCode), {
+              playerX: playerX,
+              playerO: playerO,
+              turn: nextTurn,
+              board: boardData
+          });
+      };
+
+      function updateUI() {
+          const cells = document.querySelectorAll('.cell');
+          cells.forEach((cell, i) => {
+              cell.innerText = boardData[i];
+              cell.className = 'cell'; // إعادة تعيين الكلاسات
+              if (boardData[i] === 'X') cell.classList.add('x-mark');
+              if (boardData[i] === 'O') cell.classList.add('o-mark');
+          });
+
+          const status = document.getElementById('status');
+          const winner = checkWinner();
+
+          if (playerO === "في الانتظار...") {
+              status.innerText = "⏳ في انتظار انضمام الخصم...";
+              status.style.color = "var(--gold)";
+          } else if (winner) {
+              if (winner === 'Draw') {
+                  status.innerText = "تعادل حماسي! 🤝";
+                  status.style.color = "var(--gold)";
+              } else {
+                  const winnerName = winner === 'X' ? playerX : playerO;
+                  status.innerText = `🎉 الفائز: ${winnerName} (${winner})`;
+                  status.style.color = "#2ed573";
+              }
+          } else {
+              const isMyTurn = currentTurn === myRole;
+              status.innerText = isMyTurn ? "👉 دورك الآن للعب!" : `⏳ انتظر الخصم (${currentTurn})...`;
+              status.style.color = isMyTurn ? "#2ed573" : "var(--primary-neon)";
+          }
+      }
+
+      function checkWinner() {
+          const wins = [
+              [0,1,2],[3,4,5],[6,7,8],
+              [0,3,6],[1,4,7],[2,5,8],
+              [0,4,8],[2,4,6]
+          ];
+          for (let w of wins) {
+              if (boardData[w[0]] && boardData[w[0]] === boardData[w[1]] && boardData[w[0]] === boardData[w[2]]) {
+                  return boardData[w[0]];
+              }
+          }
+          if (!boardData.includes("")) return 'Draw';
+          return null;
+      }
+
+      window.resetBoard = function() {
+          if (!currentRoomCode) return;
+          set(ref(db, 'xo_rooms/' + currentRoomCode + '/board'), ["", "", "", "", "", "", "", "", ""]);
+          set(ref(db, 'xo_rooms/' + currentRoomCode + '/turn'), "X");
+      };
+
+      window.leaveRoom = function() {
+          location.reload();
+      };
+    </script>
+</body>
+</html>
+
